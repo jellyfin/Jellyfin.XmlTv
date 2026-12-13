@@ -251,6 +251,9 @@ public partial class XmlTvReader
                         case "previously-shown":
                             ProcessPreviouslyShown(xmlProg, result);
                             break;
+                        case "video":
+                            xmlProg.Read(); // Continue with the child elements
+                            break;
                         case "quality":
                             ProcessQuality(xmlProg, result);
                             break;
