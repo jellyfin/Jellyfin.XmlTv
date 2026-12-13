@@ -199,4 +199,27 @@ public class XmlTvReaderTagTests
         Assert.NotNull(result!.Episode);
         Assert.Equal(expected, result.Episode!.Title);
     }
+
+    [Theory]
+    [InlineData("", null)]
+    [InlineData("<video />", null)]
+    [InlineData("<video><aspect>16:9</aspect></video>", null)]
+    [InlineData("<video><quality>HDTV</quality></video>", "HDTV")]
+    [InlineData("<VIDEO><QUALITY>HDTV</QUALITY></VIDEO>", "HDTV")]
+    [InlineData("<video>\n  <present>yes</present>\n  <colour>yes</colour>\n  <aspect>16:9</aspect>\n  <quality>HDTV</quality>\n</video>", "HDTV")]
+    public void GetProgramme_ProcessVideo_ReadsQuality(string videoInput, string? expected)
+    {
+        var channel = "channel";
+        var inputString = string.Format(CultureInfo.InvariantCulture, _programmeFormat, channel, videoInput + "<category>Movie</category>");
+
+        var xmlTvReader = new XmlTvReader("file");
+        using var reader = XmlReader.Create(new StringReader(inputString));
+        reader.ReadToNextElement();
+
+        var result = xmlTvReader.GetProgramme(reader, channel, DateTimeOffset.MinValue, DateTimeOffset.MaxValue);
+
+        Assert.NotNull(result);
+        Assert.Equal(expected, result!.Quality);
+        Assert.Equal(new[] { "Movie" }, result.Categories);
+    }
 }
