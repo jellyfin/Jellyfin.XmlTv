@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv>
+  <channel id="test.example">
+    <display-name>Test</display-name>
+  </channel>
+  <programme start="20260101120000 +0000" stop="20260101130000 +0000" channel="test.example">
+    <title>Example</title>
+    <credits>
+      <director>Jane Doe</director>
+      <producer>John Doe</producer>
+      <producer />
+      <composer>Alex Doe</composer>
+    </credits>
+  </programme>
+</tv>

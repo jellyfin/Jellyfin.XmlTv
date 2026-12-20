@@ -392,6 +392,14 @@ public partial class XmlTvReader
 
                 if (type is not CreditType.NotSpecified)
                 {
+                    if (creditsXml.IsEmptyElement)
+                    {
+                        // A self-closing element has no end tag; ReadSubtree() leaves
+                        // the reader on this element, so move past it explicitly.
+                        creditsXml.Read();
+                        continue;
+                    }
+
                     var credit = new XmlTvCredit(type)
                     {
                         // Role

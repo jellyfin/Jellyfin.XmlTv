@@ -289,4 +289,19 @@ public class XmlTvReaderTests
         Assert.Equal("https://example.com/person/205", url.Uri);
         Assert.Equal("imdb", url.System);
     }
+
+    [Fact]
+    public void SelfClosingCreditElementIsSkipped()
+    {
+        var testFile = Path.Join("Test Data", "empty_credit.xml");
+        var reader = new XmlTvReader(testFile);
+
+        var programme = reader.GetProgrammes("test.example", DateTimeOffset.MinValue, DateTimeOffset.MaxValue).Single();
+
+        Assert.NotNull(programme.Credits);
+        Assert.Equal(3, programme.Credits.Count);
+        Assert.Equal("Jane Doe", programme.Credits[0].Name);
+        Assert.Equal("John Doe", programme.Credits[1].Name);
+        Assert.Equal("Alex Doe", programme.Credits[2].Name);
+    }
 }
